@@ -30,6 +30,12 @@ Set the public build-time `VITE_API_URL` to `/api` (same-origin recommended, no 
 | DELETE `/menu/:id`                                              | Owner only. Remove from both menus, retain payment quotes and historical receipts.                                                                                                                                                                                                                                                                                                                                                                                                            |
 | POST `/tables`, PUT `/tables/:number`, DELETE `/tables/:number` | Owner only. Send `{number}` for creation/renumbering. Reject duplicate numbers, changes to tables with open payments/orders or removing the last table. Return a snapshot with `tables:number[]`.                                                                                                                                                                                                                                                                                             |
 
+## Deploy on Vercel
+
+Import the repository into Vercel and set the project **Root Directory** to `frontend`. `vercel.json` configures `npm ci`, `npm run build`, the `dist` output directory, and SPA route fallback. The `.figma` tooling folder is excluded from the Vercel upload and is not needed to build or serve the site.
+
+Without a real backend configured through `VITE_API_URL`, the site runs in demo mode: orders and payment results are examples held only in the current browser tab. Do not use demo mode to accept real orders or payments. Never put database credentials or payment secrets in `VITE_*` variables.
+
 ## Before a real pilot
 
 - Get Star Pay merchant documentation, sandbox credentials and callback requirements. Confirm supported wallets. Verify provider-signed events, amount, currency, merchant and unique payment references on the server. A client screen or screenshot never proves payment. Handle delayed events, refunds and duplicate callbacks. Test dropped connections, especially after submitting a payment; implement pending-payment recovery on page reload before launch.
