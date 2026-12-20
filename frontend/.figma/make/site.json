@@ -1,0 +1,12 @@
+{
+  "description": "A digital dining and restaurant management app for MWU BCE staff, enabling QR-code ordering, table tracking, and streamlined cashier and waiter workflows.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "MWU BCE Restaurant | Menu",
+  "icons": { "icon": "/images/mwu-bce.webp" }
+}
